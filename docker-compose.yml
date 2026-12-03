@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: devtrack-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: devtrack
+      MYSQL_USER: devtrack
+      MYSQL_PASSWORD: devtrack
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - devtrack_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pdevtrack"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  devtrack_mysql_data:
